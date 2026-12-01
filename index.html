@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Training Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #232d39;
+}
+
+.container {
+    width: 90%;
+    max-width: 1140px;
+    margin: auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+/* HEADER */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(250,250,250,0.1);
+}
+
+nav {
+    max-width: 1140px;
+    margin: auto;
+    height: 90px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.logo em {
+    color: #ed563b;
+    font-style: normal;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #ed563b;
+}
+
+.signup a {
+    background: #ed563b;
+    padding: 12px 18px;
+    color: white !important;
+}
+
+/* HERO VIDEO */
+
+.hero {
+    height: 100vh;
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(35, 45, 57, 0.65);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content h6 {
+    text-transform: uppercase;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: 84px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+.hero-content h1 em {
+    color: #ed563b;
+    font-style: normal;
+}
+
+.button {
+    display: inline-block;
+    background: #ed563b;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #f9735b;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-title h2 em {
+    color: #ed563b;
+    font-style: normal;
+}
+
+.divider {
+    color: #ed563b;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.section-title p {
+    color: #777;
+    font-size: 14px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* PROGRAMS */
+
+.program-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.program {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.program img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.program h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.program p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.program a {
+    color: #ed563b;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    background:
+    linear-gradient(rgba(35,45,57,0.9),rgba(35,45,57,0.9)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: white;
+}
+
+.cta h2 {
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.cta h2 em {
+    color: #ed563b;
+    font-style: normal;
+}
+
+.cta p {
+    color: #eee;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 800px;
+    margin: auto auto 30px;
+}
+
+/* CLASSES */
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 50px;
+}
+
+.class-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.class-tab {
+    padding: 25px;
+    background: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-weight: 600;
+}
+
+.class-tab img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.class-tab.active {
+    color: #ed563b;
+}
+
+.class-tab:last-child {
+    display: block;
+    text-align: center;
+    background: #ed563b;
+    color: white;
+}
+
+.class-details img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+.class-details h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.class-details p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* SCHEDULE */
+
+.schedule {
+    background:
+    linear-gradient(rgba(35,45,57,0.9),rgba(35,45,57,0.9)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.schedule .section-title p {
+    color: #ddd;
+}
+
+.days {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.days a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.days a:hover {
+    color: #ed563b;
+}
+
+.schedule table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.schedule td {
+    border: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 14px;
+}
+
+/* TRAINERS */
+
+.trainer-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+.trainer {
+    padding: 40px;
+    background: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.08);
+}
+
+.trainer img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+.trainer .role {
+    color: #ed563b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.trainer h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.trainer p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.map {
+    min-height: 500px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contact-form {
+    background: #ed563b;
+    padding: 60px;
+}
+
+form {
+    background: white;
+    padding: 35px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+form textarea {
+    height: 150px;
+    resize: none;
+}
+
+form button {
+    background: #ed563b;
+    border: none;
+    color: white;
+    padding: 15px 22px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+footer em {
+    color: #ed563b;
+    font-style: normal;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+    nav {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+    }
+
+    .program-grid,
+    .trainer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .classes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content h6 {
+        font-size: 15px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .program {
+        flex-direction: column;
+    }
+
+    .trainer {
+        padding: 25px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .schedule td {
+        padding: 12px 5px;
+        font-size: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<nav>
+
+<a href="#home" class="logo">Training <em>Studio</em></a>
+
+<ul class="nav">
+
+<li><a href="#home" class="active">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#classes">Classes</a></li>
+<li><a href="#schedule">Schedules</a></li>
+<li><a href="#contact">Contact</a></li>
+<li class="signup"><a href="#contact">Sign Up</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- HERO VIDEO -->
+
+<section class="hero" id="home">
+
+<video autoplay muted loop playsinline>
+    <source src="gym.mp4" type="video/mp4">
+
+</video>
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+<h6>WORK HARDER, GET STRONGER</h6>
+
+<h1>EASY WITH OUR <em>GYM</em></h1>
+
+<a href="#about" class="button">BECOME A MEMBER</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT / PROGRAM -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>CHOOSE <em>PROGRAM</em></h2>
+
+<div class="divider">〰</div>
+
+<p>
+Training Studio is a fitness center offering different
+programs for people who want to improve their fitness
+and learn healthy exercise habits.
+</p>
+
+</div>
+
+<div class="program-grid">
+
+<div>
+
+<div class="program">
+
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=300&q=80">
+
+<div>
+
+<h3>Basic Fitness</h3>
+
+<p>Discover fitness programs designed to help you develop strength and healthy habits.</p>
+
+<a href="#classes">DISCOVER MORE</a>
+
+</div>
+
+</div>
+
+<div class="program">
+
+<img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=300&q=80">
+
+<div>
+
+<h3>Advanced Muscle</h3>
+
+<p>Explore our advanced fitness programs and training sessions.</p>
+
+<a href="#classes">DISCOVER MORE</a>
+
+</div>
+
+</div>
+
+<div class="program">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=300&q=80">
+
+<div>
+
+<h3>New Gym Training</h3>
+
+<p>Learn about our gym programs and fitness classes.</p>
+
+<a href="#classes">DISCOVER MORE</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="program">
+
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=300&q=80">
+
+<div>
+
+<h3>Yoga Training</h3>
+
+<p>Discover our yoga sessions and learn about flexibility and balance.</p>
+
+<a href="#classes">DISCOVER MORE</a>
+
+</div>
+
+</div>
+
+<div class="program">
+
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=300&q=80">
+
+<div>
+
+<h3>Fitness Classes</h3>
+
+<p>Join group classes and explore different types of fitness activities.</p>
+
+<a href="#classes">DISCOVER MORE</a>
+
+</div>
+
+</div>
+
+<div class="program">
+
+<img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=300&q=80">
+
+<div>
+
+<h3>Training Sessions</h3>
+
+<p>Meet our instructors and discover the training sessions available.</p>
+
+<a href="#classes">DISCOVER MORE</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<div class="container">
+
+<h2>DON'T <em>THINK</em>, BEGIN <em>TODAY!</em></h2>
+
+<p>
+Our fitness studio offers a variety of training programs,
+classes and activities. Discover our programs and meet
+our trainers.
+</p>
+
+<a href="#classes" class="button">BECOME A MEMBER</a>
+
+</div>
+
+</section>
+
+<!-- CLASSES -->
+
+<section id="classes">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>OUR <em>CLASSES</em></h2>
+
+<div class="divider">〰</div>
+
+<p>Discover the classes and programs offered at our fitness studio.</p>
+
+</div>
+
+<div class="classes-grid">
+
+<div class="class-list">
+
+<div class="class-tab active">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+
+Basic Fitness
+
+</div>
+
+<div class="class-tab">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+
+Muscle Training
+
+</div>
+
+<div class="class-tab">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+
+Advanced Training
+
+</div>
+
+<div class="class-tab">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+
+Yoga Training
+
+</div>
+
+<div class="class-tab">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+
+Fitness Classes
+
+</div>
+
+<a href="#schedule" class="button">VIEW ALL SCHEDULES</a>
+
+</div>
+
+<div class="class-details">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80">
+
+<h3>First Training Class</h3>
+
+<p>
+Our fitness classes provide a welcoming environment
+for people to learn about physical activity, develop
+healthy routines and enjoy group activities.
+</p>
+
+<a href="#schedule" class="button">VIEW SCHEDULE</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SCHEDULE -->
+
+<section class="schedule" id="schedule">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>CLASSES <em>SCHEDULE</em></h2>
+
+<div class="divider">〰</div>
+
+<p>Explore our weekly class schedule.</p>
+
+</div>
+
+<div class="days">
+
+<a href="#">Monday</a>
+<a href="#">Tuesday</a>
+<a href="#">Wednesday</a>
+<a href="#">Thursday</a>
+<a href="#">Friday</a>
+
+</div>
+
+<table>
+
+<tr>
+<td>Fitness Class</td>
+<td>10:00 AM</td>
+<td>12:00 PM</td>
+<td>2:00 PM</td>
+<td>4:00 PM</td>
+</tr>
+
+<tr>
+<td>Muscle Training</td>
+<td>11:00 AM</td>
+<td>1:00 PM</td>
+<td>3:00 PM</td>
+<td>5:00 PM</td>
+</tr>
+
+<tr>
+<td>Yoga Training</td>
+<td>9:00 AM</td>
+<td>11:00 AM</td>
+<td>1:00 PM</td>
+<td>3:00 PM</td>
+</tr>
+
+<tr>
+<td>Advanced Training</td>
+<td>12:00 PM</td>
+<td>2:00 PM</td>
+<td>4:00 PM</td>
+<td>6:00 PM</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- TRAINERS -->
+
+<section id="trainers">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>EXPERT <em>TRAINERS</em></h2>
+
+<div class="divider">〰</div>
+
+<p>Meet our fitness trainers.</p>
+
+</div>
+
+<div class="trainer-grid">
+
+<div class="trainer">
+
+<img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80">
+
+<p class="role">Strength Trainer</p>
+
+<h3>John Smith</h3>
+
+<p>Fitness trainer helping people learn about strength, fitness and exercise.</p>
+
+</div>
+
+<div class="trainer">
+
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80">
+
+<p class="role">Fitness Trainer</p>
+
+<h3>Jane Wilson</h3>
+
+<p>Fitness instructor providing guidance and support for fitness programs.</p>
+
+</div>
+
+<div class="trainer">
+
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80">
+
+<p class="role">Muscle Trainer</p>
+
+<h3>David Martin</h3>
+
+<p>Fitness professional who helps members explore different fitness programs.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<div class="map">
+
+<iframe
+src="https://maps.google.com/maps?q=gym&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+<div class="contact-form">
+
+<form>
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<input type="text" placeholder="Subject">
+
+<textarea placeholder="Message"></textarea>
+
+<button type="submit">SEND MESSAGE</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>Copyright © 2026 Training Studio | Designed with <em>♥</em></p>
+
+</footer>
+
+</body>
+</html>
